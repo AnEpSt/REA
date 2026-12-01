@@ -1,0 +1,2 @@
+../Core/Exchange/protocol.c:18:9:crc_calc	4
+../Core/Exchange/protocol.c:40:6:parse_protocol	33

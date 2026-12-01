@@ -1,0 +1,3 @@
+../Core/Src/motorDrivers.c:18:6:initMotors	2
+../Core/Src/motorDrivers.c:25:23:setMotorState	10
+../Core/Src/motorDrivers.c:41:23:setMotorWork	17

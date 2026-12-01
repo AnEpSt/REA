@@ -1,0 +1,6 @@
+../Core/HC-05/hc_module.c:19:6:configure_bl	2
+../Core/HC-05/hc_module.c:38:6:configure_ATCMD	2
+../Core/HC-05/hc_module.c:54:6:ResetHC	1
+../Core/HC-05/hc_module.c:60:6:Change_to_AT	1
+../Core/HC-05/hc_module.c:67:6:HAL_UART_RxCpltCallback	2
+../Core/HC-05/hc_module.c:76:6:Tx_Packet_HC	1
