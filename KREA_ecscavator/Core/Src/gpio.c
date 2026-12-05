@@ -50,31 +50,45 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, BATT_CTL_Pin|GPIO_LED_CTL_B_Pin|GPIO_LED_CTL_F_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pins : BATT_CTL_Pin GPIO_LED_CTL_B_Pin GPIO_LED_CTL_F_Pin */
-  GPIO_InitStruct.Pin = BATT_CTL_Pin|GPIO_LED_CTL_B_Pin|GPIO_LED_CTL_F_Pin;
+  HAL_GPIO_WritePin(GPIOA, RIGHT_WHEEL_FORWRAD_Pin|RIGHT_WHEEL_REVERSE_Pin|ARROW_HEIGHT_REVERSE_Pin|ARROW_LENGTH_FORWARD_Pin
+                          |ARROW_LENGTH_REVERSE_Pin|LEFT_WHEEL_REVERSE_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIO_CTL_POW_ESP32_GPIO_Port, GPIO_CTL_POW_ESP32_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOB, BATT_CTL_Pin|GPIO_LED_CTL_B_Pin|GPIO_LED_CTL_F_Pin|ARROW_HEIGHT_FORWARD_Pin
+                          |IDALE_FORWARD_Pin|IADLE_REVERSE_Pin|ROTATE_REVERSE_Pin|ROTATE_FORWARD_Pin
+                          |LEFT_WHEEL_FORWARD_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, HC_RST_Pin|HC_KEY_Pin, GPIO_PIN_RESET);
+  /*Configure GPIO pins : KV_THIRD_Pin KV_SECOND_Pin */
+  GPIO_InitStruct.Pin = KV_THIRD_Pin|KV_SECOND_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : BATT_CTL_Pin GPIO_LED_CTL_B_Pin GPIO_CTL_LED_F_Pin GPIO_CTL_POW_ESP32_Pin */
-  GPIO_InitStruct.Pin = BATT_CTL_Pin|GPIO_LED_CTL_B_Pin|GPIO_CTL_LED_F_Pin|GPIO_CTL_POW_ESP32_Pin;
-
+  /*Configure GPIO pins : RIGHT_WHEEL_FORWRAD_Pin RIGHT_WHEEL_REVERSE_Pin ARROW_HEIGHT_REVERSE_Pin ARROW_LENGTH_FORWARD_Pin
+                           ARROW_LENGTH_REVERSE_Pin LEFT_WHEEL_REVERSE_Pin */
+  GPIO_InitStruct.Pin = RIGHT_WHEEL_FORWRAD_Pin|RIGHT_WHEEL_REVERSE_Pin|ARROW_HEIGHT_REVERSE_Pin|ARROW_LENGTH_FORWARD_Pin
+                          |ARROW_LENGTH_REVERSE_Pin|LEFT_WHEEL_REVERSE_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : BATT_CTL_Pin GPIO_LED_CTL_B_Pin GPIO_LED_CTL_F_Pin ARROW_HEIGHT_FORWARD_Pin
+                           IDALE_FORWARD_Pin IADLE_REVERSE_Pin ROTATE_REVERSE_Pin ROTATE_FORWARD_Pin
+                           LEFT_WHEEL_FORWARD_Pin */
+  GPIO_InitStruct.Pin = BATT_CTL_Pin|GPIO_LED_CTL_B_Pin|GPIO_LED_CTL_F_Pin|ARROW_HEIGHT_FORWARD_Pin
+                          |IDALE_FORWARD_Pin|IADLE_REVERSE_Pin|ROTATE_REVERSE_Pin|ROTATE_FORWARD_Pin
+                          |LEFT_WHEEL_FORWARD_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : HC_RST_Pin HC_KEY_Pin */
-  GPIO_InitStruct.Pin = HC_RST_Pin|HC_KEY_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  /*Configure GPIO pin : KV_FIRST_Pin */
+  GPIO_InitStruct.Pin = KV_FIRST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(KV_FIRST_GPIO_Port, &GPIO_InitStruct);
 
 }
 

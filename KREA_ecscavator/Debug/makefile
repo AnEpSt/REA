@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (14.3.rel1)
+# Toolchain: GNU Tools for STM32 (13.3.rel1)
 ################################################################################
 
 -include ../makefile.init
@@ -10,6 +10,8 @@ RM := rm -rf
 # All of the sources participating in the build are defined here
 -include sources.mk
 -include Drivers/STM32L1xx_HAL_Driver/Src/subdir.mk
+-include Core/motors/subdir.mk
+-include Core/lamps/subdir.mk
 -include Core/Startup/subdir.mk
 -include Core/Src/subdir.mk
 -include Core/HC-05/subdir.mk
@@ -62,8 +64,8 @@ all: main-build
 main-build: KREA_ecscavator.elf secondary-outputs
 
 # Tool invocations
-KREA_ecscavator.elf KREA_ecscavator.map: $(OBJS) $(USER_OBJS) C:\Users\admin\Desktop\REA-main\KREA_ecscavator\STM32L151CCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "KREA_ecscavator.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\admin\Desktop\REA-main\KREA_ecscavator\STM32L151CCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="KREA_ecscavator.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+KREA_ecscavator.elf KREA_ecscavator.map: $(OBJS) $(USER_OBJS) C:\Users\lobst\OneDrive\Рабочий\ стол\KREA\REA2\REA\KREA_ecscavator\STM32L151CCTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "KREA_ecscavator.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\lobst\OneDrive\Рабочий стол\KREA\REA2\REA\KREA_ecscavator\STM32L151CCTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="KREA_ecscavator.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

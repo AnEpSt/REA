@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (14.3.rel1)
+# Toolchain: GNU Tools for STM32 (13.3.rel1)
 ################################################################################
 
 ELF_SRCS := 
@@ -26,5 +26,7 @@ Core/Exchange \
 Core/HC-05 \
 Core/Src \
 Core/Startup \
+Core/lamps \
+Core/motors \
 Drivers/STM32L1xx_HAL_Driver/Src \
 
